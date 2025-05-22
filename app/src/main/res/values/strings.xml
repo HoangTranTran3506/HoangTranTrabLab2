@@ -2,4 +2,9 @@
     <string name="app_name">Hoang Tran Tran</string>
     <string name="button_label">Submit</string>
     <string name ="toast">Hoang Tran Tran</string>
-c</resources>
+    <string name="button_label1">Press for Link</string>
+    <string name="snackbar" translatable="false">Do u want to leave?</string>
+    <string name="snackbar_exit" translatable="false">Exit</string>
+    <string name="snackbar_toMain" translatable="false">Do u want to return?</string>
+    <string name="closing_return" translatable="false">Return</string>
+</resources>

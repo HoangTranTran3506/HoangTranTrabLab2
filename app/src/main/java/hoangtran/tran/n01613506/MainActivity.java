@@ -1,7 +1,5 @@
 package hoangtran.tran.n01613506;
 
-import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -13,27 +11,39 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-
+import androidx.activity.OnBackPressedCallback;
+import com.google.android.material.snackbar.Snackbar;
 
 public class MainActivity extends AppCompatActivity {
-    private Button button;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        button = findViewById(R.id.button);
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                View rootView = findViewById(android.R.id.content);
+                Snackbar.make(rootView, R.string.snackbar, Snackbar.LENGTH_LONG)
+                        .setAction(R.string.snackbar_exit, v -> finish()) // Close app
+                        .show();
+            }
+        });
+
+
+        Button button = findViewById(R.id.button);
         button.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String myName = getResources().getString(R.string.toast);
                 Intent intent = new Intent(MainActivity.this, SecondActivity.class);
-                intent.putExtra("Name",myName);
+                intent.putExtra("name", myName);
                 startActivity(intent);
 
-                int duration = Toast.LENGTH_SHORT;
-                Toast toast = Toast.makeText(MainActivity.this,myName, duration);
+                Toast toast = Toast.makeText(MainActivity.this, myName, Toast.LENGTH_SHORT);
                 toast.show();
+
             }
         });
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
@@ -43,3 +53,5 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 }
+
+
